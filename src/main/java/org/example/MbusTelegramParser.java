@@ -81,7 +81,7 @@ public class MbusTelegramParser {
             }
 
             // --- Check if this record is the Total Volume ---
-            else if ((vif & 0x7F) == 0x13) {
+            if ((vif & 0x7F) == 0x13) {
                 long rawValue = 0;
                 for (int i = 0; i < dataLen; i++) {
                     rawValue |= (long) (data[i] & 0xFF) << (8 * i);
@@ -133,14 +133,14 @@ public class MbusTelegramParser {
 
         StringBuilder sb = new StringBuilder();
 
-        if ((statusCode & 0x80) != 0) sb.append("Application Busy; ");
-        if ((statusCode & 0x40) != 0) sb.append("Application Error; ");
-        if ((statusCode & 0x20) != 0) sb.append("Battery Low; ");
-        if ((statusCode & 0x10) != 0) sb.append("Permanent Error; ");
-        if ((statusCode & 0x08) != 0) sb.append("Temporary Error; ");
-        if ((statusCode & 0x04) != 0) sb.append("Manufacturer Specific (Bit 2); ");
-        if ((statusCode & 0x02) != 0) sb.append("Manufacturer Specific (Bit 1); ");
-        if ((statusCode & 0x01) != 0) sb.append("Manufacturer Specific (Bit 0); ");
+        if ((statusCode & 0x80) != 0) sb.append("Application Busy ");
+        if ((statusCode & 0x40) != 0) sb.append("Application Error ");
+        if ((statusCode & 0x20) != 0) sb.append("Battery Low ");
+        if ((statusCode & 0x10) != 0) sb.append("Permanent Error ");
+        if ((statusCode & 0x08) != 0) sb.append("Temporary Error ");
+        if ((statusCode & 0x04) != 0) sb.append("Manufacturer Specific (Bit 2) ");
+        if ((statusCode & 0x02) != 0) sb.append("Manufacturer Specific (Bit 1) ");
+        if ((statusCode & 0x01) != 0) sb.append("Manufacturer Specific (Bit 0) ");
 
         return sb.toString().trim().replaceAll("; $", "");
     }
