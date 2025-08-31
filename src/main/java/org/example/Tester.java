@@ -57,7 +57,7 @@ public class Tester {
     public static void main(String[] args) throws Exception {
         // Create core objects
         MbusPortManager portManager = new MbusPortManager();
-//        MbusRequestSender requestSender = null;
+        MbusRequestSender requestSender = null;
         MbusResponseReader responseReader = null;
         MbusTelegramParser telegramParser = null;
 
@@ -78,14 +78,14 @@ public class Tester {
 
             // Initialize request sender with the open port
             // Takes in the selected serial port into which requests are written and ***"The Response delay (ms)"***.
-//            requestSender = new MbusRequestSender(portManager.getSerialPort(), 5000);
+            requestSender = new MbusRequestSender(portManager.getSerialPort(), 5000);
 
             // Confirm if port is open
             if (portManager.isPortOpen()) {
                 // -------------------------------
                 // Send SHORT FRAME (Wake up slaves) SND_NKE
                 // -------------------------------
-//                requestSender.sendShortFrame((byte) 0x40, (byte) 0xFF);
+                requestSender.sendShortFrame((byte) 0x40, (byte) 0xFF);
 
 
                 // -------------------------------
@@ -95,13 +95,13 @@ public class Tester {
                 byte addressLong = (byte) 0xFD;
                 byte CI = (byte) 0x52;
                 int serialNumber = 25072045;
-//                requestSender.sendLongFrame(controlLong, addressLong, CI, serialNumber);
+                requestSender.sendLongFrame(controlLong, addressLong, CI, serialNumber);
 
 
                 // -----------------------------------------------------------
                 // Send SHORT FRAME (Request data from selected device) SND_UD
                 // -----------------------------------------------------------
-//                requestSender.sendShortFrame((byte) 0x5B, (byte) 0xFD);
+                requestSender.sendShortFrame((byte) 0x5B, (byte) 0xFD);
 
 
                 // -------------------------------
